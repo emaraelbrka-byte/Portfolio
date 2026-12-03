@@ -3,6 +3,7 @@
 const UI = {
   nav: {
     about: { ar: "عني", en: "About" },
+    resume: { ar: "مسيرتي", en: "Resume" },
     services: { ar: "خدماتي", en: "Services" },
     work: { ar: "أعمالي", en: "Work" },
     testimonials: { ar: "آراء العملاء", en: "Reviews" },
@@ -11,11 +12,19 @@ const UI = {
   hero: {
     available: { ar: "متاح لمشاريع جديدة", en: "Available for new projects" },
     hi: { ar: "مرحباً، أنا", en: "Hi, I'm" },
-    hire: { ar: "وظّفني الآن", en: "Hire Me" },
+    hire: { ar: "تواصل معي", en: "Contact Me" },
     work: { ar: "شاهد أعمالي", en: "View My Work" },
     cv: { ar: "تحميل السيرة الذاتية", en: "Download CV" },
   },
   about: { eyebrow: { ar: "من أنا", en: "About Me" }, title: { ar: "شغفي هو بناء تجارب رقمية مميزة", en: "Passionate about crafting great digital experiences" } },
+  resume: {
+    eyebrow: { ar: "مسيرتي", en: "My Journey" },
+    title: { ar: "الخبرة والتعليم", en: "Experience & Education" },
+    exp: { ar: "الخبرة", en: "Experience" },
+    edu: { ar: "التعليم", en: "Education" },
+    courses: { ar: "الكورسات", en: "Courses" },
+    langs: { ar: "اللغات", en: "Languages" },
+  },
   services: { eyebrow: { ar: "ماذا أقدم", en: "What I Offer" }, title: { ar: "خدمات تساعد عملك على النمو", en: "Services that help your business grow" } },
   work: {
     eyebrow: { ar: "معرض الأعمال", en: "Portfolio" },
@@ -48,6 +57,11 @@ const ICONS = {
   whatsapp: '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.5 8.5 0 1 1 21 11.5z"/>',
   linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>',
   github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.5 3.3 6.7 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/>',
+  terminal: '<path d="M4 17l6-6-6-6M12 19h8"/>',
+  briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  cap: '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
   external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>',
 };
 const svg = (name) => `<svg viewBox="0 0 24 24">${ICONS[name] || ICONS.code}</svg>`;
@@ -107,7 +121,7 @@ function render() {
   $("#availBadge").style.display = S.available ? "" : "none";
   $("#heroPhoto").innerHTML = S.photo
     ? `<img src="${esc(S.photo)}" alt="${esc(t(S.name))}">`
-    : `<span class="grad">${esc(initials(t(S.name)))}</span>`;
+    : `<span class="grad">${esc(initials(t(S.name)).slice(0, lang === "ar" ? 1 : 2))}</span>`;
   const cv = $("#cvBtn");
   cv.style.display = S.cv ? "" : "none";
   if (S.cv) cv.href = S.cv;
@@ -131,7 +145,22 @@ function render() {
   $("#stats").innerHTML = S.stats.map((s) => `<div class="stat"><b class="grad">${esc(s.value)}</b><span>${esc(t(s.label))}</span></div>`).join("");
   $("#skills").innerHTML = S.skills.map((s) =>
     `<div><div class="skill-top"><span>${esc(s.name)}</span><span>${s.level}%</span></div><div class="bar"><i data-w="${s.level}"></i></div></div>`
+  ).join("") + (S.tools?.length ? `<div class="tools">${S.tools.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</div>` : "");
+
+  // resume
+  const tl = (list) => (list || []).map((e) =>
+    `<div class="tl-item"><span class="tl-period">${esc(t(e.period))}</span><h4>${esc(t(e.title))}</h4>
+      ${e.place ? `<span class="tl-place">${esc(t(e.place))}</span>` : ""}
+      ${e.points?.length ? `<ul>${e.points.map((p) => `<li>${esc(t(p))}</li>`).join("")}</ul>` : ""}</div>`
   ).join("");
+  $("#expTitle").innerHTML = svg("briefcase") + esc(t(UI.resume.exp));
+  $("#eduTitle").innerHTML = svg("cap") + esc(t(UI.resume.edu));
+  $("#coursesTitle").innerHTML = svg("book") + esc(t(UI.resume.courses));
+  $("#langsTitle").innerHTML = svg("globe") + esc(t(UI.resume.langs));
+  $("#expList").innerHTML = tl(S.experience);
+  $("#eduList").innerHTML = tl(S.education);
+  $("#courseList").innerHTML = (S.courses || []).map((c) => `<li><b>${esc(c.name)}</b><span>${esc(c.by)}</span></li>`).join("");
+  $("#langList").innerHTML = (S.languages || []).map((l) => `<div class="lang"><b>${esc(t(l.name))}</b><span>${esc(t(l.level))}</span></div>`).join("");
 
   // services
   $("#servicesList").innerHTML = S.services.map((s) =>
@@ -151,12 +180,13 @@ function render() {
       <div class="who"><div class="avatar">${esc(initials(r.name))}</div><div><b>${esc(r.name)}</b><span>${esc(t(r.from))}</span></div></div></div>`
   ).join("");
   $("#testimonials").style.display = S.testimonials.length ? "" : "none";
+  $('#navLinks a[href="#testimonials"]').style.display = S.testimonials.length ? "" : "none";
 
   $("#year").textContent = new Date().getFullYear();
   $("#footName").textContent = t(S.name);
 
-  // marquee: عناوين الخدمات مكررة
-  const words = S.services.map((s) => t(s.title));
+  // marquee: أسماء المهارات مكررة
+  const words = S.skills.map((s) => s.name);
   const line = Array(4).fill(words.join("  ✦  ")).join("  ✦  ") + "  ✦";
   $("#mq1").textContent = line;
   $("#mq2").textContent = line;
@@ -167,28 +197,18 @@ function render() {
   if (motionOn) ScrollTrigger.refresh();
 }
 
-/* ---------- hero video + showcase media ---------- */
+/* ---------- hero background video ---------- */
 const videoTag = (src) => `<video src="${esc(src)}" autoplay muted loop playsinline preload="metadata"></video>`;
 let mediaRendered = false;
 function renderMedia() {
-  const S = SITE, sc = S.showcase || {};
-  $("#showcaseTitle").textContent = t(sc.title);
-  $("#showcaseText").textContent = t(sc.text);
-  // بطاقات زجاجية عائمة بأسماء المشاريع (عند عدم وجود صورة/فيديو)
-  $("#showcaseFloat").innerHTML = sc.video || sc.image ? "" : S.projects.slice(0, 4)
-    .map((p, i) => `<span class="fl fl${i + 1}"><i style="background:linear-gradient(135deg,${GRADS[i % GRADS.length].join(",")})"></i>${esc(t(p.title))}</span>`)
-    .join("");
-  if (mediaRendered) return; // الوسائط لا تتغير مع اللغة — لا نعيد تحميل الفيديو
+  const S = SITE;
+  if (mediaRendered) return; // الفيديو لا يتغير مع اللغة — لا نعيد تحميله
   mediaRendered = true;
 
   if (S.heroVideo) {
     $("#heroBg").innerHTML = videoTag(S.heroVideo);
     $("#home").classList.add("has-video");
   }
-
-  if (sc.video) $("#showcaseMedia").innerHTML = videoTag(sc.video);
-  else if (sc.image) $("#showcaseMedia").innerHTML = `<img src="${esc(sc.image)}" alt="">`;
-  else $("#showcaseMedia").innerHTML = `<div class="aurora"><i></i><i></i><i></i><b></b></div>`;
 
   // تشغيل الفيديو فقط عندما يكون ظاهراً
   const vio = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())));
@@ -228,7 +248,6 @@ function setupMotion() {
 
 function initScenes() {
   if (!motionOn) return;
-  const isMobile = matchMedia("(max-width: 800px)").matches;
 
   // 1) دخول الواجهة عند فتح الصفحة
   gsap.timeline({ defaults: { ease: "power4.out" } })
@@ -246,22 +265,6 @@ function initScenes() {
   gsap.to(".hero-blobs .b3", { y: 400, scale: 1.4, ease: "none", scrollTrigger: hero });
   gsap.to("#heroBg video", { yPercent: 25, scale: 1.2, ease: "none", scrollTrigger: hero });
   gsap.to("#scrollHint", { opacity: 0, ease: "none", scrollTrigger: { trigger: "#home", start: "top top", end: "+=200", scrub: true } });
-
-  // 3) العرض السينمائي: الإطار يكبر حتى يملأ الشاشة
-  gsap.timeline({ scrollTrigger: { trigger: "#showcase", start: "top top", end: "bottom bottom", scrub: 1.2 } })
-    .fromTo("#showcaseFrame",
-      { clipPath: isMobile ? "inset(20% 6% 20% 6% round 28px)" : "inset(14% 22% 14% 22% round 40px)" },
-      { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "power2.inOut", duration: 1 })
-    .fromTo("#showcaseMedia", { scale: 1.5 }, { scale: 1, ease: "power2.inOut", duration: 1 }, 0)
-    // العنوان ظاهر من البداية صغيراً ثم يكبر مع الإطار
-    .fromTo("#showcaseTitle", { scale: 0.5 }, { scale: 1, ease: "power2.inOut", duration: 1 }, 0)
-    .fromTo("#showcaseText", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.65)
-    // البطاقات العائمة تنتشر للخارج
-    .fromTo(".fl1", { x: 0, y: 0 }, { x: () => -innerWidth * 0.14, y: () => -innerHeight * 0.04, ease: "power2.inOut", duration: 1 }, 0)
-    .fromTo(".fl2", { x: 0, y: 0 }, { x: () => innerWidth * 0.14, y: () => -innerHeight * 0.05, ease: "power2.inOut", duration: 1 }, 0)
-    .fromTo(".fl3", { x: 0, y: 0 }, { x: () => -innerWidth * 0.15, y: () => innerHeight * 0.1, ease: "power2.inOut", duration: 1 }, 0)
-    .fromTo(".fl4", { x: 0, y: 0 }, { x: () => innerWidth * 0.13, y: () => innerHeight * 0.12, ease: "power2.inOut", duration: 1 }, 0)
-    .to({}, { duration: 0.25 }); // ثبات قصير قبل المتابعة
 
   // 4) شريط النص: صفّان يتحركان بعكس بعضهما
   const mq = { trigger: ".marquee", start: "top bottom", end: "bottom top", scrub: 0.6, invalidateOnRefresh: true };

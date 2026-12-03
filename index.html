@@ -18,6 +18,7 @@
       <a href="#home" class="logo" id="logo"></a>
       <nav class="nav-links" id="navLinks">
         <a href="#about" data-i18n="nav.about"></a>
+        <a href="#resume" data-i18n="nav.resume"></a>
         <a href="#services" data-i18n="nav.services"></a>
         <a href="#work" data-i18n="nav.work"></a>
         <a href="#testimonials" data-i18n="nav.testimonials"></a>
@@ -65,20 +66,6 @@
       <div class="scroll-hint" id="scrollHint"><span></span></div>
     </section>
 
-    <!-- ===== Showcase (تتوسع الصورة/الفيديو مع التمرير) ===== -->
-    <section class="showcase" id="showcase">
-      <div class="showcase-sticky">
-        <div class="showcase-frame" id="showcaseFrame">
-          <div class="showcase-media" id="showcaseMedia"></div>
-          <div class="showcase-float" id="showcaseFloat" aria-hidden="true"></div>
-          <div class="showcase-caption" id="showcaseCaption">
-            <h2 id="showcaseTitle"></h2>
-            <p id="showcaseText"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== About ===== -->
     <section class="section" id="about">
       <div class="container">
@@ -96,8 +83,32 @@
       </div>
     </section>
 
+    <!-- ===== Resume ===== -->
+    <section class="section alt" id="resume">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="resume.eyebrow"></span>
+          <h2 data-i18n="resume.title"></h2>
+        </div>
+        <div class="resume-grid">
+          <div class="reveal">
+            <h3 class="col-title" id="expTitle"></h3>
+            <div class="timeline" id="expList"></div>
+          </div>
+          <div class="reveal">
+            <h3 class="col-title" id="eduTitle"></h3>
+            <div class="timeline" id="eduList"></div>
+            <h3 class="col-title" id="coursesTitle"></h3>
+            <ul class="courses" id="courseList"></ul>
+            <h3 class="col-title" id="langsTitle"></h3>
+            <div class="langs" id="langList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Services ===== -->
-    <section class="section alt" id="services">
+    <section class="section" id="services">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow" data-i18n="services.eyebrow"></span>
